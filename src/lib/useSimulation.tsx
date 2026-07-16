@@ -158,9 +158,9 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
         
         if (currentDay > currentDayRef.current) {
           if (currentDay === 1) {
-            setLedger(prev => [{ id: '0x' + generateId() + generateId(), type: 'Alert', timestamp: new Date().toISOString(), details: 'WARNING: EXTREME HEATWAVE IN US-SOUTH. GRID CURTAILMENT EXPECTED.' }, ...prev].slice(0, 40));
+            setLedger(prev => [{ id: '0x' + generateId() + generateId(), type: 'Alert' as const, timestamp: new Date().toISOString(), details: 'WARNING: EXTREME HEATWAVE IN US-SOUTH. GRID CURTAILMENT EXPECTED.' }, ...prev].slice(0, 40));
           } else if (currentDay === 3) {
-            setLedger(prev => [{ id: '0x' + generateId() + generateId(), type: 'Alert', timestamp: new Date().toISOString(), details: 'WARNING: DROUGHT IMPACTING HYDRO CAPACITY IN CN-WEST. SPOT PRICES SURGING.' }, ...prev].slice(0, 40));
+            setLedger(prev => [{ id: '0x' + generateId() + generateId(), type: 'Alert' as const, timestamp: new Date().toISOString(), details: 'WARNING: DROUGHT IMPACTING HYDRO CAPACITY IN CN-WEST. SPOT PRICES SURGING.' }, ...prev].slice(0, 40));
           }
         }
         
